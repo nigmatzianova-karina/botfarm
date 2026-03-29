@@ -1,11 +1,12 @@
 from typing import Optional, AsyncGenerator
 
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine, AsyncSession
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import DeclarativeBase
 
 from app.config import settings
 
-Base = declarative_base()
+class Base(DeclarativeBase):
+    pass
 
 class DatabaseManager:
     """Менеджер для управления подключениями к БД"""
