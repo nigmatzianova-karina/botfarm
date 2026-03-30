@@ -13,7 +13,7 @@ router = APIRouter(prefix="/users", tags=["Users"])
 
 
 @router.get("/", response_model=List[UserResponse])
-async def create_user_endpoint(db: AsyncSession = Depends(get_db)):
+async def get_users_endpoint(db: AsyncSession = Depends(get_db)):
     """Эндпоинт получение всех юзеров"""
     return await get_users(session=db)
 
@@ -25,7 +25,7 @@ async def create_user_endpoint(user_in: UserCreate, db: AsyncSession = Depends(g
 
 
 @router.post("/lock", response_model=UserResponse)
-async def create_user_endpoint(user_data: UserLockRequest, db: AsyncSession = Depends(get_db)):
+async def lock_user_endpoint(user_data: UserLockRequest, db: AsyncSession = Depends(get_db)):
     """Эндпоинт блокировки юзера"""
     result = await lock_user(session=db, project_id=user_data.project_id, env=user_data.env)
     if not result:
@@ -37,7 +37,7 @@ async def create_user_endpoint(user_data: UserLockRequest, db: AsyncSession = De
 
 
 @router.post("/free")
-async def create_user_endpoint(user_data: UserLockRequest, db: AsyncSession = Depends(get_db)):
+async def free_users_endpoint(user_data: UserLockRequest, db: AsyncSession = Depends(get_db)):
     """Эндпоинт разблокировки юзеров"""
     result = await free_users(session=db, project_id=user_data.project_id, env=user_data.env)
     return {

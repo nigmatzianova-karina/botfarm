@@ -6,7 +6,7 @@ from app.models import User
 from app.schemas import UserCreate
 
 
-async def create_user(session: AsyncSession, user_in: UserCreate):
+async def create_user(session: AsyncSession, user_in: UserCreate) -> User:
     """
     Создает нового пользователя с хешированным паролем
     """
@@ -14,13 +14,15 @@ async def create_user(session: AsyncSession, user_in: UserCreate):
     salt = bcrypt.gensalt()
     hashed_password = bcrypt.hashpw(password_bytes, salt).decode("utf-8")
 
-    user_dict = user_in.model_dump()
+    user_dict = user_in.model_dump(exclude={"password"})
     user_dict["password"] = hashed_password
 
     db_user = User(**user_dict)
     session.add(db_user)
+
     await session.flush()
     await session.refresh(db_user)
+
     return db_user
 
 
