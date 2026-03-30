@@ -56,7 +56,7 @@ class DatabaseManager:
         """
         if self._async_session_maker is None:
             await self.initialize()
-
+        assert self._async_session_maker is not None
         async with self._async_session_maker() as session:
             try:
                 yield session
@@ -74,5 +74,7 @@ class DatabaseManager:
             raise RuntimeError("Database not initialized. Call initialize() first.")
         return self._engine
 
+if settings.database_url is None:
+    raise ValueError("DATABASE_URL is not set in .env")
 
-db_manager = DatabaseManager(settings.database_url)
+db_manager = DatabaseManager(str(settings.database_url))

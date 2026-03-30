@@ -73,7 +73,7 @@ class Settings(BaseSettings):
         return self.app_env == "testing"
 
 
-settings = Settings()
+settings = Settings(_env_file_=".env") # type: ignore
 
 if __name__ == "__main__":
     print("Настройки загружены из .env")
