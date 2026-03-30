@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import uuid
 
-from sqlalchemy import select, or_, update
+from sqlalchemy import select, or_, update, CursorResult, Result
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import User
@@ -58,6 +58,6 @@ async def free_users(session: AsyncSession, project_id: uuid.UUID, env: str):
         .execution_options(synchronize_session="fetch")
     )
 
-    result = await session.execute(stmt)
-
-    return result.rowcount
+    result: Result = await session.execute(stmt)
+    cursor_result: CursorResult = result  # type: ignore
+    return cursor_result.rowcount
