@@ -5,11 +5,14 @@ from sqlalchemy.orm import DeclarativeBase
 
 from app.config import settings
 
+
 class Base(DeclarativeBase):
     pass
 
+
 class DatabaseManager:
     """Менеджер для управления подключениями к БД"""
+
     def __init__(self, database_url: str):
         self._database_url = database_url
         self._engine: Optional[AsyncEngine] = None
@@ -71,9 +74,5 @@ class DatabaseManager:
             raise RuntimeError("Database not initialized. Call initialize() first.")
         return self._engine
 
-db_manager = DatabaseManager(settings.database_url)
 
-async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """Dependency для FastAPI"""
-    async for session in db_manager.get_session():
-        yield session
+db_manager = DatabaseManager(settings.database_url)
