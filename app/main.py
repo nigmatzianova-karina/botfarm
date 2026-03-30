@@ -3,8 +3,10 @@ from fastapi import FastAPI
 from app.config import settings
 from app.database import db_manager
 
+from app.api.users import router as users_router
 
-async def lifespan(app:FastAPI):
+
+async def lifespan(app: FastAPI):
     """
     Управление жизненным циклом приложения.
     Выполняется при запуске и остановке.
@@ -34,6 +36,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(users_router)
+
 
 @app.get("/")
 async def root():
@@ -45,6 +49,7 @@ async def root():
         "environment": settings.app_env
     }
 
+
 @app.get("/health")
 async def health_check():
     """
@@ -52,6 +57,7 @@ async def health_check():
     Используется Kubernetes для проверки, жив ли контейнер.
     """
     return {"status": "alive"}
+
 
 @app.get("/ready")
 async def readiness_check():
@@ -77,6 +83,7 @@ async def readiness_check():
             "database": "error",
             "error": str(e)
         }
+
 
 @app.get("/info")
 async def service_info():
